@@ -17,9 +17,11 @@ In this simplified model varenicline was cost-effective against a threshold of G
 
 ## Model in plain words
 
-*(Rewrite this section in your own words before publishing.)*
+Imagine 1,000 smokers, all aged 45, who each try to quit with either varenicline or the nicotine patch. Varenicline works for more people: about 13 in 100 are still not smoking after six months or more, compared with about 8 in 100 using the patch.
 
-A group of 45-year-old smokers each make one quit attempt. At the start, some quit and the rest keep smoking, according to the chance of quitting with each treatment. After that, each year every person is in one of three states: smoker, quitter or dead. Quitters can relapse to smoking, with a risk that falls the longer they have stayed quit. Everyone can die, and smokers have a higher risk of dying than quitters. The model follows the group to age 99, adds up the years of life and quality-adjusted life years each treatment gives, discounts them, and compares the extra cost with the extra health gained.
+From there, the model moves the group forward one year at a time. In any year a person is in one of three states: still smoking, quit, or dead. People who have quit can slip back to smoking, and this is most likely in the first five years. Everyone can die, but a person who smokes is twice as likely to die in a given year as a person who has quit.
+
+The model follows the group until age 99 and counts how many years of good-quality life each treatment gives. These are called quality-adjusted life years (QALYs), and future years are counted for slightly less than present ones. It then compares the extra cost of varenicline, about GBP 44 per person, with the extra healthy life it gives, about 0.04 of a year or roughly two weeks. That works out at about GBP 1,000 for each QALY gained, well below the GBP 20,000 per QALY that the NHS commonly treats as good value.
 
 ## Model structure
 
@@ -50,7 +52,7 @@ All inputs and their sources are listed in [`model_inputs.csv`](model_inputs.csv
 | Annual relapse risk | 0.13 (years 1-5), 0.03 (years 6-10), 0.0009 after | Hawkins 2010 and Krall 2002, as reported by Keeney et al. 2021 |
 | Mortality | Curve fitted to ONS qx at ages 40, 60, 70, 80 | ONS National Life Tables UK 2021-2023 |
 | Smoker vs quitter mortality ratio | 2.0 | Derived from Jha 2013, Pirie 2013, Jha 2020 |
-| Utility by age | 0.9275, 0.8855, 0.8695, 0.793 (45-54, 55-64, 65-74, 75+) | Pooled European EQ-5D-3L norms |
+| Utility by age | 0.9275, 0.8855, 0.8695, 0.793 (45-54, 55-64, 65-74, 75+) | Janssen et al. 2021 (pooled European EQ-5D-3L norms) |
 
 The 2.0 mortality ratio is derived, not taken directly from a paper. Smokers have about three times the mortality of never-smokers, and former smokers carry about a quarter of that excess risk. So former smokers are at 1 + (3 - 1)/4 = 1.5 times never-smoker risk, and smokers are 3 / 1.5 = 2.0 times quitter risk.
 
@@ -72,7 +74,7 @@ A probabilistic sensitivity analysis has not been done.
 
 - **Internal checks:** the cohort sums to 100% in every cycle (the model stops if it does not). If smoking carried no extra mortality risk, the QALY difference between treatments is exactly zero, as it should be.
 - **Hand check:** the decision-tree stage was checked by hand from the quit-rate difference and the QALY gain per quitter.
-- **Comparison with a published model:** Keeney et al. (2021) report an ICER of about GBP 15,665 per QALY for varenicline versus standard-dose NRT. Both models find varenicline cost-effective, but this model's ICER is far lower. Their QALY gain was under 0.01, against 0.042 here. Possible reasons, which have not been tested here, are that their model includes disease states and adverse events, compares against standard-dose NRT rather than the patch alone, and uses a different source for relative effectiveness.
+- **Comparison with a published model:** Keeney et al. (2021) report an ICER of about GBP 15,665 per QALY for varenicline standard dose versus standard-dose NRT. Both models find varenicline cost-effective, but this model's ICER is far lower. Their QALY gain was under 0.01 (11.127 vs 11.119), against 0.042 here. Their model differs from this one in several documented ways: it tracks five smoking-related diseases (COPD, lung cancer, coronary heart disease, stroke, asthma), includes depression and self-harm as adverse events, starts from a cohort of UK smokers across age groups and both sexes, takes the NRT quit rate from a primary care cohort (21.2% at one year), and compares against standard-dose NRT, which can include combination products. The likely reasons for the difference in ICER are these structural and input differences, but that has not been tested here by changing this model to match theirs.
 
 ## Limitations
 
@@ -81,7 +83,7 @@ A probabilistic sensitivity analysis has not been done.
 - One start age (45) and both sexes averaged.
 - Mortality is a smooth curve fitted to four ONS points (within about 12% of ONS at ages checked), not the full life table.
 - The relative effects are from a network meta-analysis against control, not head-to-head trials, and measure abstinence at six months or longer, which is treated here as sustained quitting.
-- Utilities are pooled European norms (including the UK), applied equally to smokers and quitters.
+- Utilities are pooled European norms (including England as a UK proxy), applied equally to smokers and quitters. Keeney et al. used UK-specific utilities from Ara and Brazier (2010), which would be a better choice.
 - Drug prices are 2025 Drug Tariff prices, and the NRT course is priced at the 21 mg pack throughout, a rough upper estimate.
 
 ## How to run
@@ -103,13 +105,13 @@ It prints the results table, the incremental results, the sanity check and the s
 ## References
 
 - Lindson N, et al. Pharmacological and electronic cigarette interventions for smoking cessation in adults: component network meta-analyses. Cochrane Database of Systematic Reviews 2023, CD015226.
-- Keeney et al. (2021). Cost-effectiveness model of smoking cessation medicines in the UK. Value in Health. https://pmc.ncbi.nlm.nih.gov/articles/PMC8177405
+- Keeney E, Welton NJ, Stevenson M, Dalili MN, Lopez-Lopez JA, Caldwell DM, Phillippo DM, Munafo MR, Thomas KH. Cost-effectiveness analysis of smoking cessation interventions in the United Kingdom accounting for major neuropsychiatric adverse events. Value in Health 2021. doi:10.1016/j.jval.2020.12.012
 - Jha P, et al. 21st-century hazards of smoking and benefits of cessation in the United States. New England Journal of Medicine 2013.
 - Pirie K, et al. The 21st century hazards of smoking and benefits of stopping: a prospective study of one million women in the UK. The Lancet 2013.
 - Jha P. The hazards of smoking and the benefits of cessation: a critical summation of the epidemiological evidence in high-income countries. eLife 2020.
 - Office for National Statistics. National life tables, UK: 2021 to 2023.
 - NHS Business Services Authority. Drug Tariff (prices via OpenPrescribing).
-- EQ-5D-3L population norms, pooled European values. https://pmc.ncbi.nlm.nih.gov/articles/PMC8558182
+- Janssen MF, Pickard AS, Shaw JW. General population normative data for the EQ-5D-3L in the five largest European economies. European Journal of Health Economics 2021;22(9):1467-1475. doi:10.1007/s10198-021-01326-9
 - NICE. Guide to the methods of technology appraisal (reference case, 3.5% discounting).
 - Briggs A, Sculpher M, Claxton K. Decision Modelling for Health Economic Evaluation. Oxford University Press, 2006.
 

@@ -13,10 +13,10 @@ Annual relapse risk quit 5-10 years,0.03,Hawkins 2010 as reported in Keeney et a
 Annual relapse risk quit over 10 years,0.0009,Krall 2002 as reported in Keeney et al. 2021,Sourced
 Mortality ratio smoker vs quitter,2.0,Derived from Jha 2013 / Pirie 2013 (about 3 vs never-smoker) and Jha 2020 (quitters carry about a quarter of excess risk),Derived
 Baseline mortality,qx curve fitted to ONS points,ONS National Life Tables UK 2021-2023,Sourced
-Utility ages 45-54,0.9275,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
-Utility ages 55-64,0.8855,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
-Utility ages 65-74,0.8695,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
-Utility ages 75+,0.793,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
+Utility ages 45-54,0.9275,Janssen Pickard Shaw 2021 pooled EUR5 EQ-5D-3L norms (Eur J Health Econ),Sourced
+Utility ages 55-64,0.8855,Janssen Pickard Shaw 2021 pooled EUR5 EQ-5D-3L norms (Eur J Health Econ),Sourced
+Utility ages 65-74,0.8695,Janssen Pickard Shaw 2021 pooled EUR5 EQ-5D-3L norms (Eur J Health Econ),Sourced
+Utility ages 75+,0.793,Janssen Pickard Shaw 2021 pooled EUR5 EQ-5D-3L norms (Eur J Health Econ),Sourced
 Discount rate (costs and QALYs),0.035,NICE reference case,Sourced
 Start age,45,Own assumption,Assumption
 Horizon (years),55,Own assumption (to age 99),Assumption
