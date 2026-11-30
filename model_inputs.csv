@@ -1,0 +1,22 @@
+parameter,value,source,status
+Baseline quit rate (no medicine/placebo),0.06,Lindson et al. 2023 Cochrane CD015226,Sourced
+Odds ratio varenicline vs control,2.33,Lindson et al. 2023 Cochrane CD015226,Sourced
+Odds ratio nicotine patch vs control,1.37,Lindson et al. 2023 Cochrane CD015226,Sourced
+P(quit) varenicline,0.1295,Calculated from baseline and odds ratio,Derived
+P(quit) nicotine patch,0.0804,Calculated from baseline and odds ratio,Derived
+Varenicline 1 mg 28 tablets (GBP),27.30,NHS Drug Tariff via OpenPrescribing (from Sep 2025),Sourced
+Varenicline 12-week course (GBP),163.80,6 packs x 27.30,Derived
+Nicotine 21 mg patch 7-pack (GBP),9.97,NHS Drug Tariff via OpenPrescribing (dm+d May 2025),Sourced
+Nicotine patch 12-week course (GBP),119.64,12 packs x 9.97,Derived
+Annual relapse risk quit under 5 years,0.13,Hawkins 2010 as reported in Keeney et al. 2021,Sourced
+Annual relapse risk quit 5-10 years,0.03,Hawkins 2010 as reported in Keeney et al. 2021,Sourced
+Annual relapse risk quit over 10 years,0.0009,Krall 2002 as reported in Keeney et al. 2021,Sourced
+Mortality ratio smoker vs quitter,2.0,Derived from Jha 2013 / Pirie 2013 (about 3 vs never-smoker) and Jha 2020 (quitters carry about a quarter of excess risk),Derived
+Baseline mortality,qx curve fitted to ONS points,ONS National Life Tables UK 2021-2023,Sourced
+Utility ages 45-54,0.9275,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
+Utility ages 55-64,0.8855,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
+Utility ages 65-74,0.8695,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
+Utility ages 75+,0.793,Pooled European EQ-5D-3L norms incl. UK (PMC8558182),Sourced
+Discount rate (costs and QALYs),0.035,NICE reference case,Sourced
+Start age,45,Own assumption,Assumption
+Horizon (years),55,Own assumption (to age 99),Assumption
