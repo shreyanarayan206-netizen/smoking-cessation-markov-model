@@ -23,12 +23,20 @@ From there, the model moves the group forward one year at a time. In any year a 
 
 The model follows the group until age 99 and counts how many years of good-quality life each treatment gives. These are called quality-adjusted life years (QALYs), and future years are counted for slightly less than present ones. It then compares the extra cost of varenicline, about GBP 44 per person, with the extra healthy life it gives, about 0.04 of a year or roughly two weeks. That works out at about GBP 1,000 for each QALY gained, well below the GBP 20,000 per QALY that the NHS commonly treats as good value.
 
-## Model structure
+
+- ## Model structure
 
 - **Decision tree stage:** each person either quits or continues to smoke after the treatment course. The probabilities come from relative effects in a network meta-analysis applied to a baseline quit rate.
 - **Markov stage:** annual cycles from age 45 to 99 (55 cycles), half-cycle correction, 3.5% annual discounting of costs and QALYs.
 - **Perspective:** UK NHS, drug costs only.
 
+![Decision tree structure](your-decision-tree-filename.png)
+
+### Markov cohort trace
+
+![Markov cohort trace showing proportions in Smoking, Quit, and Dead states over 55 annual cycles](your-cohort-trace-filename.png)
+
+![Decision tree structure](your-filename.png) 
 ## Inputs and sources
 
 All inputs and their sources are listed in [model_inputs.csv](model_inputs.csv). The main ones:
