@@ -78,6 +78,9 @@ A probabilistic sensitivity analysis (PSA) was run with 5,000 Monte Carlo simula
 Varenicline was cost-effective at the GBP 20,000 per QALY threshold in every simulation, so the cost-effectiveness acceptability curve is flat at 100% across the whole range plotted. The PSA therefore shows that the *size* of the QALY gain is uncertain (roughly 0.014 to 0.093), not its direction. Because the probability of cost-effectiveness is 100% at all plausible thresholds, the PSA does not distinguish between this model's ICER and the much higher one reported by Keeney et al. (2021); that difference is structural, as discussed under Validation.
 
 *Note on inputs: the 95% confidence intervals for the odds ratios and the standard errors for the Beta distributions are assumptions (documented in `psa_analysis.R`), not values taken directly from the source papers. They should be replaced with the exact figures from Lindson et al. 2023 and the relapse and mortality sources in a future version.*
+![Cost-effectiveness plane: incremental QALYs vs incremental costs, with the GBP 20,000 per QALY threshold line](psa_ce_plane.png)
+
+![Cost-effectiveness acceptability curve for varenicline vs nicotine patch](psa_ceac.png)
 
 ## Validation
 
