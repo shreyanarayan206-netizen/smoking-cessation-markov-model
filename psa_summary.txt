@@ -1,0 +1,14 @@
+=== Probabilistic Sensitivity Analysis ===
+Simulations: 5000
+Mean cost, varenicline: GBP 163.80
+Mean cost, patch:       GBP 119.64
+Mean QALYs, varenicline: 16.552
+Mean QALYs, patch:       16.508
+Mean incremental cost: GBP 44.16
+Mean incremental QALYs: 0.0434
+Mean incremental life years: 0.0519
+ICER (mean cost / mean QALY): GBP 1017 per QALY
+95% CI of incremental QALYs: 0.0141 to 0.0926
+P(varenicline gives more QALYs): 100.0%
+P(cost-effective at GBP 20,000/QALY): 100.0%
+P(cost-effective at GBP 30,000/QALY): 100.0%
