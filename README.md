@@ -27,7 +27,7 @@ The model follows the group until age 99 and counts how many years of good-quali
 
 The model has two stages. First, a decision tree describes the quit attempt: each treatment gives a different chance of quitting.
 
-![Decision tree for the quit attempt](figures/decision_tree.png)
+![Decision tree for the quit attempt](decision_tree.png)
 
 Second, a three-state Markov cohort model follows people over the rest of their lives.
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 
 The figure below shows how the cohort moves between states. Quitters fall away quickly in the first years as relapse takes its toll, and the smoking group shrinks later as people die.
 
-![Cohort over time: smoker, quit and dead](figures/cohort_trace.png)
+![Cohort over time: smoker, quit and dead](cohort_trace.png)
 
 ## Inputs and sources
 
@@ -78,13 +78,13 @@ One-way analysis, changing a single input at a time:
 | Discount rate 0% | 357 |
 | Real-world NRT quit rate of 21.2% (Taylor 2017) | 502 |
 
-![One-way sensitivity analysis](figures/sensitivity_analysis.png)
+![One-way sensitivity analysis](sensitivity_analysis.png)
 
 A probabilistic sensitivity analysis (5,000 simulations) is described in [PSA.md](PSA.md). Varenicline gave more QALYs than the patch in every simulation and was cost-effective at GBP 20,000 and GBP 30,000 per QALY in every simulation (mean ICER about GBP 1,041 per QALY). This reflects parameter uncertainty only. Several of the spreads used are assumptions, listed in PSA.md.
 
-![Cost-effectiveness plane from the PSA](figures/psa_ce_plane.png)
+![Cost-effectiveness plane from the PSA](psa_ce_plane.png)
 
-![Cost-effectiveness acceptability curve](figures/psa_ceac.png)
+![Cost-effectiveness acceptability curve](psa_ceac.png)
 
 ## Validation
 
